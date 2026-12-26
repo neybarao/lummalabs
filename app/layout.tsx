@@ -2,17 +2,18 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import ConsentBanner from "./consent-banner";
-import LoadingScreen from "./loading-screen";
 import {
+  ALT_NAME,
   DESCRIPTION,
   EMAIL,
-  LEGAL_NAME,
+  INSTAGRAM,
   SITE_NAME,
   SITE_URL,
   TAGLINE,
   TITLE,
+  UPDATED,
   faqs,
-  services,
+  stages,
 } from "./content";
 
 const archivo = Archivo({
@@ -27,8 +28,18 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#ffffff",
   colorScheme: "light",
+};
+
+// Arquivo estático de propósito: a rota /opengraph-image sai sem extensão no export e o
+// GitHub Pages a entrega como application/octet-stream, o que quebra a prévia de links.
+const OG_IMAGE = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Padeira sorrindo vista de baixo, ao lado do texto: Seu negócio encontrado, entendido e escolhido",
 };
 
 export const metadata: Metadata = {
@@ -39,29 +50,9 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: [
-    "Lumma",
-    "Lumma Labs",
-    "presença online",
-    "presença digital para pequenas empresas",
-    "criação de sites",
-    "site para pequenas empresas",
-    "site profissional",
-    "SEO local",
-    "SEO para pequenas empresas",
-    "Perfil da Empresa no Google",
-    "Google Meu Negócio",
-    "SEO para IA",
-    "GEO",
-    "aparecer no ChatGPT",
-    "identidade visual",
-    "criação de marca",
-    "consultoria de comunicação",
-    "design para pequenos negócios",
-  ],
-  authors: [{ name: LEGAL_NAME, url: SITE_URL }],
-  creator: LEGAL_NAME,
-  publisher: LEGAL_NAME,
+  authors: [{ name: ALT_NAME, url: SITE_URL }],
+  creator: ALT_NAME,
+  publisher: ALT_NAME,
   alternates: { canonical: "/" },
   category: "business",
   openGraph: {
@@ -71,11 +62,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: TITLE,
     description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -89,7 +82,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/Logo-lumma-header.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-icon.png",
   },
 };
 
@@ -105,21 +102,21 @@ const jsonLd = {
       "@type": "ProfessionalService",
       "@id": ORG_ID,
       name: SITE_NAME,
-      alternateName: LEGAL_NAME,
-      legalName: LEGAL_NAME,
+      alternateName: ALT_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/Logo-lumma-header.svg`,
-      image: `${SITE_URL}/opengraph-image`,
+      logo: `${SITE_URL}/logo-512.png`,
+      image: `${SITE_URL}/og.jpg`,
       description: DESCRIPTION,
       slogan: TAGLINE,
       email: EMAIL,
+      sameAs: [INSTAGRAM],
       areaServed: { "@type": "Country", name: "Brasil" },
       address: { "@type": "PostalAddress", addressCountry: "BR" },
       knowsAbout: [
         "Presença online",
         "Criação de sites",
         "SEO local",
-        "SEO para IA (GEO)",
+        "SEO para IA (AEO e GEO)",
         "Perfil da Empresa no Google",
         "Identidade visual",
         "Consultoria de comunicação",
@@ -140,11 +137,12 @@ const jsonLd = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Serviços da Lumma",
-        itemListElement: services.map((s) => ({
+        itemListElement: stages.flatMap((stage) => stage.services).map((s) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
             name: s.name,
+            serviceType: s.type,
             description: s.desc,
             provider: { "@id": ORG_ID },
             areaServed: "BR",
@@ -170,7 +168,8 @@ const jsonLd = {
       inLanguage: "pt-BR",
       isPartOf: { "@id": SITE_ID },
       about: { "@id": ORG_ID },
-      primaryImageOfPage: `${SITE_URL}/opengraph-image`,
+      primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}/og.jpg`, width: 1200, height: 630 },
+      dateModified: UPDATED,
     },
     {
       "@type": "FAQPage",
@@ -192,14 +191,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${archivo.variable} ${inter.variable}`}>
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo da Lumma para agentes de IA" />
       </head>
-      <body
-        className={`${archivo.variable} ${inter.variable}`}
-      >
-        <LoadingScreen />
+      <body>
         {children}
         <ConsentBanner />
         <script

@@ -1,14 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CTA_LABEL, EMAIL, NAV } from "./content";
 
-const LINKS = [
-  { href: "#o-que-resolvemos", label: "O que resolvemos" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#como-trabalhamos", label: "Como funciona" },
-  { href: "#por-que", label: "Por que a Lumma" },
-  { href: "#faq", label: "FAQ" },
-];
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -45,12 +39,12 @@ export default function MobileNav() {
       <div
         id="mobile-nav-panel"
         className={`mobile-nav__panel${open ? " is-open" : ""}`}
-        aria-hidden={!open}
+        inert={!open}
         role="dialog"
         aria-label="Menu principal"
       >
         <nav className="mobile-nav__list" aria-label="Principal">
-          {LINKS.map((link, i) => (
+          {NAV.map((link, i) => (
             <a
               key={link.href}
               href={link.href}
@@ -58,21 +52,20 @@ export default function MobileNav() {
               onClick={() => setOpen(false)}
               style={{ transitionDelay: open ? `${0.05 + i * 0.04}s` : "0s" }}
             >
-              <span className="mobile-nav__link-num">0{i + 1}</span>
-              <span className="mobile-nav__link-label">{link.label}</span>
+              {link.label}
             </a>
           ))}
           <a
             href="#contato"
-            className="mobile-nav__cta"
+            className="btn btn-accent btn-lg mobile-nav__cta"
             onClick={() => setOpen(false)}
-            style={{ transitionDelay: open ? `${0.05 + LINKS.length * 0.04}s` : "0s" }}
+            style={{ transitionDelay: open ? `${0.05 + NAV.length * 0.04}s` : "0s" }}
           >
-            Pedir meu Raio-X
+            {CTA_LABEL}
           </a>
         </nav>
         <div className="mobile-nav__foot">
-          <span>oi@lummalabs.com.br</span>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
       </div>
     </>

@@ -1,17 +1,14 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL, UPDATED, photos } from "./content";
 
 export const dynamic = "force-static";
 
-const SITE_URL = "https://lummalabs.com.br";
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return [
     {
       url: SITE_URL,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
+      lastModified: UPDATED,
+      images: Object.values(photos).map((p) => `${SITE_URL}/fotos/${p.file}-${p.widths[p.widths.length - 1]}.webp`),
     },
   ];
 }
