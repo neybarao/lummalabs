@@ -153,8 +153,8 @@ export default function Home() {
         <section className="why wrap" id="por-que" aria-labelledby="por-que-title">
           <div className="why__photo frame">
             <Photo
-              name="escada"
-              alt="Duas pessoas conversando e rindo em uma escada em espiral, vistas de cima"
+              name="espelho"
+              alt="Mulher e homem conversando e rindo em volta de uma mesa de trabalho, vistos pelo reflexo de um espelho redondo"
               sizes="(max-width: 860px) 88vw, 40vw"
             />
           </div>
