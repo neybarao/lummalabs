@@ -555,15 +555,6 @@ figcaption {
   opacity: 1;
 }
 
-/* véu à esquerda: a estrela brilha à direita e o texto fica sobre preto limpo */
-.manifesto::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, #0a0a0a 34%, rgba(10, 10, 10, 0.82) 52%, transparent 72%);
-}
-
 .manifesto__inner {
   padding-block: clamp(96px, 11vw, 176px);
 }
@@ -580,7 +571,7 @@ figcaption {
 .manifesto__body {
   display: grid;
   gap: 24px;
-  max-width: 35em;
+  max-width: min(35em, 50vw); /* a estrela ocupa a metade direita */
   margin-top: clamp(48px, 6vw, 96px);
   font-size: clamp(18px, 1.45vw, 21px);
   line-height: 1.55;
@@ -1050,15 +1041,12 @@ figcaption {
   }
 
   /* no celular a estrela ocupa o topo e o título começa abaixo dela */
-  .manifesto::before {
-    background: linear-gradient(180deg, transparent 220px, #0a0a0a 350px);
-  }
-
   .manifesto__inner {
-    padding-top: 340px;
+    padding-top: 400px;
   }
 
   .manifesto__body {
+    max-width: 35em;
     margin-top: 40px;
   }
 

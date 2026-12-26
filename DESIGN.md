@@ -39,7 +39,7 @@ As fotos são geradas com o Codex CLI e ficam em `public/fotos` em 2 ou 3 largur
 Fotos com cantos retos, botões em pílula. Conteúdo até 1560px, margem lateral `--pad`, espaço entre seções `--space`. Quebra em 860px.
 
 ## Movimento
-O conteúdo nasce visível no HTML. GSAP dá profundidade às fotos, conduz a leitura das três perguntas e abre a seção de contato. Tudo desliga com `prefers-reduced-motion`. O WebGL da estrela só carrega perto do manifesto.
+O conteúdo nasce visível no HTML. GSAP dá profundidade às fotos, conduz a leitura das três perguntas e abre a seção de contato. Tudo desliga com `prefers-reduced-motion`. A estrela do manifesto é feita de partículas que correm dentro do contorno do símbolo (`app/lib/star-flow.ts`), sempre em pé e sem encostar no texto; o WebGL só carrega perto da seção.
 
 ## SEO e prévia de links
 - `UPDATED` em `content.ts` alimenta o sitemap e o JSON-LD: mude junto com os textos.
