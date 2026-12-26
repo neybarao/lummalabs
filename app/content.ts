@@ -33,7 +33,7 @@ export const photos = {
   provas: { file: "designer-entre-provas", widths: [640, 1024, 1536], ratio: 3 / 2 },
   portao: { file: "barbeiro-abrindo-a-loja", widths: [640, 1024, 1536], ratio: 3 / 2 },
   lampada: { file: "lojista-acendendo-a-lampada", widths: [640, 1024, 1913], ratio: 1913 / 822 },
-  escada: { file: "conversa-na-escada", widths: [640, 1024], ratio: 2 / 3 },
+  espelho: { file: "conversa-no-espelho", widths: [640, 1024], ratio: 2 / 3 },
 } as const;
 
 export type PhotoKey = keyof typeof photos;

@@ -31,7 +31,7 @@ Fora disso, não usar. Em fundo claro o verde é sempre fundo com texto preto, n
 Archivo 600 em títulos, com escala grande e entrelinha curta. Inter em textos e botões. Sem etiquetas em caixa alta acima dos títulos e sem numeração decorativa.
 
 ## Fotografia
-Preto e branco, editorial, muita luz do dia, pessoas brasileiras em cena espontânea e sempre um ângulo incomum (de baixo do vidro, do teto, de dentro da maquete). Verde só como fonte de luz na cena. Sem texto, sem celular mostrado para a câmera, nada sombrio.
+Em cores naturais, editorial, muita luz do dia, pessoas brasileiras em cena espontânea e sempre um ângulo incomum (de baixo do vidro, do teto, de dentro da maquete). Cenário e roupas contidos (branco, preto, linho, madeira, pedra), tons de pele reais, sem filtro. A interface segue só em preto, branco e verde. Verde da marca só como fonte de luz na cena. Sem texto, sem celular mostrado para a câmera, nada sombrio.
 
 As fotos são geradas com o Codex CLI e ficam em `public/fotos` em 2 ou 3 larguras (640, 1024, 1536 ou 1913). O rodapé avisa que são ilustrativas e geradas com IA. Nunca apresentar essas pessoas como clientes.
 
