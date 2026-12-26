@@ -25,7 +25,6 @@ export const NAV = [
 
 // ratio = largura / altura do arquivo original. widths = versões que existem em public/fotos.
 export const photos = {
-  hero: { file: "padeira-vista-de-baixo-do-balcao", widths: [640, 1024, 1536], ratio: 3 / 2 },
   cozinha: { file: "chef-visto-de-cima", widths: [640, 1024], ratio: 2 / 3 },
   clinica: { file: "fisioterapeuta-vista-da-maca", widths: [640, 1024], ratio: 2 / 3 },
   arquiteta: { file: "arquiteta-pela-maquete", widths: [640, 1024, 1536], ratio: 3 / 2 },
@@ -37,6 +36,16 @@ export const photos = {
 } as const;
 
 export type PhotoKey = keyof typeof photos;
+
+// Carrossel do hero: donos de negócio cuidando do que é seu pelo celular ou pelo computador.
+// Cada cena tem uma versão deitada (1024, 1672) e uma em pé para o celular (640, 1024).
+export const heroSlides: { file: string; label: string; alt: string; focus: string }[] = [
+  { file: "padaria-no-computador", label: "Padaria", focus: "72% 40%", alt: "Padeira de avental enfarinhado conferindo o site da padaria em um notebook sobre o balcão" },
+  { file: "barbearia-no-celular", label: "Barbearia", focus: "72% 35%", alt: "Barbeiro sentado na própria cadeira, sorrindo enquanto responde uma mensagem no celular" },
+  { file: "floricultura-no-computador", label: "Floricultura", focus: "78% 40%", alt: "Florista com um cravo na mão atualizando a galeria de fotos do site no notebook" },
+  { file: "ceramica-no-celular", label: "Ateliê de cerâmica", focus: "70% 35%", alt: "Ceramista fotografando um vaso com o celular para a loja online" },
+  { file: "cafe-no-computador", label: "Café", focus: "76% 40%", alt: "Dona de um café sentada na porta, rindo ao telefone com o notebook no colo" },
+];
 
 export const audiences: { photo: PhotoKey; label: string; alt: string }[] = [
   {

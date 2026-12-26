@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Animations from "./animations";
 import MobileNav from "./mobile-nav";
+import HeroSlides from "./hero-slides";
 import Photo from "./photo";
 import StarBackground from "./star-background";
 import {
@@ -41,23 +42,17 @@ export default function Home() {
 
       <main id="conteudo">
         <section className="hero" aria-labelledby="hero-title">
-          <h1 className="hero__title" id="hero-title">
-            Seu negócio encontrado, entendido e <span className="lit">escolhido.</span>
-          </h1>
-          <div className="hero__intro">
-            <p>
-              A Lumma cria a marca e o site do seu pequeno negócio e cuida de como ele aparece no Google, no Maps e nas respostas de IA.
-            </p>
-            <a className="btn btn-accent" href="#contato">{CTA_LABEL}</a>
-          </div>
-          <div className="hero__photo frame">
-            <Photo
-              name="hero"
-              alt="Padeira sorrindo, vista de baixo através do vidro do balcão, com um pão em uma mão e farinha na outra"
-              sizes="(max-width: 860px) 100vw, 68vw"
-              priority
-            />
-          </div>
+          <HeroSlides>
+            <h1 className="hero__title" id="hero-title">
+              Seu negócio encontrado, entendido e <span className="lit">escolhido.</span>
+            </h1>
+            <div className="hero__intro">
+              <p>
+                A Lumma cria a marca e o site do seu pequeno negócio e cuida de como ele aparece no Google, no Maps e nas respostas de IA.
+              </p>
+              <a className="btn btn-accent" href="#contato">{CTA_LABEL}</a>
+            </div>
+          </HeroSlides>
         </section>
 
         <section className="audience wrap" id="para-quem" aria-labelledby="para-quem-title">

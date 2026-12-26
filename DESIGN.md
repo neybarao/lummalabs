@@ -21,7 +21,7 @@ O verde aparece onde algo está aceso ou pede ação:
 1. a palavra "escolhido" no título do hero
 2. o botão principal do hero e do menu do celular
 3. a etiqueta "Comece por aqui" no Diagnóstico
-4. a luz dentro de duas fotos (hero e lâmpada)
+4. a luz dentro da foto da lâmpada
 5. a estrela do manifesto
 6. a seção de contato inteira
 
@@ -35,11 +35,13 @@ Em cores naturais, editorial, muita luz do dia, pessoas brasileiras em cena espo
 
 As fotos são geradas com o Codex CLI e ficam em `public/fotos` em 2 ou 3 larguras (640, 1024, 1536 ou 1913). O rodapé avisa que são ilustrativas e geradas com IA. Nunca apresentar essas pessoas como clientes.
 
+O hero é um carrossel de foto cheia (`heroSlides` em `content.ts`): donos de negócio usando celular ou computador para cuidar do que é seu. Cada cena tem uma versão deitada (1024 e 1672) e uma em pé para o celular (`-v`, 640 e 1024). Pessoa e aparelho à direita, lado esquerdo calmo para o título.
+
 ## Forma e layout
 Fotos com cantos retos, botões em pílula. Conteúdo até 1560px, margem lateral `--pad`, espaço entre seções `--space`. Quebra em 860px.
 
 ## Movimento
-O conteúdo nasce visível no HTML. GSAP dá profundidade às fotos, conduz a leitura das três perguntas e abre a seção de contato. Tudo desliga com `prefers-reduced-motion`. O WebGL da estrela só carrega perto do manifesto.
+O conteúdo nasce visível no HTML. GSAP dá profundidade às fotos, conduz a leitura das três perguntas e abre a seção de contato. Tudo desliga com `prefers-reduced-motion`. O carrossel do hero troca a cada 5 segundos, com botão de pausa. Na estrela do manifesto as partículas nascem transparentes no centro e chegam opacas à borda, em um verde só, sem branco. O WebGL dela só carrega perto do manifesto.
 
 ## SEO e prévia de links
 - `UPDATED` em `content.ts` alimenta o sitemap e o JSON-LD: mude junto com os textos.
