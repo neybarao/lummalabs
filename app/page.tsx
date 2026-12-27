@@ -134,10 +134,9 @@ export default function Home() {
           <h2 className="title" id="trabalhos-title">Trabalhos recentes.</h2>
           <div className="works__grid">
             {works.map((w) => (
-              <figure key={w.src}>
+              <figure key={w.photo}>
                 <div className="frame">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={w.src} alt={w.alt} width={w.width} height={w.height} loading="lazy" decoding="async" />
+                  <Photo name={w.photo} alt={w.alt} sizes="(max-width: 860px) 78vw, 31vw" />
                 </div>
                 <figcaption><strong>{w.label}</strong> {w.detail}</figcaption>
               </figure>

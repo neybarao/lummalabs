@@ -33,9 +33,9 @@ Archivo 600 em títulos, com escala grande e entrelinha curta. Inter em textos e
 ## Fotografia
 Em cores naturais, editorial, muita luz do dia, pessoas brasileiras em cena espontânea e sempre um ângulo incomum (de baixo do vidro, do teto, de dentro da maquete). Cenário e roupas contidos (branco, preto, linho, madeira, pedra), tons de pele reais, sem filtro. A interface segue só em preto, branco e verde. Verde da marca só como fonte de luz na cena. Sem texto, sem celular mostrado para a câmera, nada sombrio.
 
-As fotos são geradas com o Codex CLI e ficam em `public/fotos` em 2 ou 3 larguras (640, 1024, 1536 ou 1913). O rodapé avisa que são ilustrativas e geradas com IA. Nunca apresentar essas pessoas como clientes.
+As fotos são geradas com o Codex CLI e ficam em `public/fotos` em webp, em várias larguras (de 480 a 1913). `scripts/fotos.py` gera essas versões a partir dos originais em png, escolhe a compressão de cada uma e cria as miniaturas de `app/fotos-blur.ts`. Enquanto a foto carrega aparece a miniatura desfocada, e a foto entra em foco por cima (`.blur-up`). O rodapé avisa que são ilustrativas e geradas com IA. Nunca apresentar essas pessoas como clientes.
 
-O hero é um carrossel de foto cheia (`heroSlides` em `content.ts`): donos de negócio usando celular ou computador para cuidar do que é seu. Cada cena tem uma versão deitada (1024 e 1672) e uma em pé para o celular (`-v`, 640 e 1024). Pessoa e aparelho à direita, lado esquerdo calmo para o título.
+O hero é um carrossel de foto cheia (`heroSlides` em `content.ts`): donos de negócio usando celular ou computador para cuidar do que é seu. Cada cena tem uma versão deitada (1024, 1366 e 1672) e uma em pé para o celular (`-v`, de 480 a 1024). Pessoa e aparelho à direita, lado esquerdo calmo para o título.
 
 ## Forma e layout
 Fotos com cantos retos, botões em pílula. Conteúdo até 1560px, margem lateral `--pad`, espaço entre seções `--space`. Quebra em 860px.

@@ -98,6 +98,47 @@ img {
   background: #ededed;
 }
 
+/* ---------- Fotos entrando em foco ---------------------------
+   A miniatura de 20 px vem dentro do HTML e segura o lugar, desfocada.
+   Quando o arquivo chega, a foto surge por cima e vai do borrado ao nítido.
+   data-js e data-loaded vêm do script no <head> (app/layout.tsx). */
+.blur-up {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.blur-up::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: var(--blur) var(--focus, 50% 50%) / cover no-repeat;
+  filter: blur(18px);
+}
+
+.blur-up:has(img[data-loaded])::before {
+  visibility: hidden;
+  transition: visibility 0s 1.1s;
+}
+
+.blur-up img {
+  position: relative;
+  transition: opacity 0.45s ease, filter 1s var(--ease);
+}
+
+[data-js] .blur-up img:not([data-loaded]) {
+  opacity: 0;
+  filter: blur(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-up img {
+    transition: none;
+  }
+}
+
 .frame img {
   width: 100%;
   height: 100%;
@@ -243,6 +284,7 @@ figcaption {
 }
 
 .hero__media,
+.hero__media picture,
 .hero__media img {
   position: absolute;
   inset: 0;
@@ -264,16 +306,30 @@ figcaption {
     linear-gradient(90deg, rgba(10, 10, 10, 0.62), rgba(10, 10, 10, 0.3) 42%, transparent 66%);
 }
 
-.hero__media img {
-  object-fit: cover;
+.hero__media picture {
   opacity: 0;
-  transform: scale(1.045);
-  transition: opacity 1.1s ease, transform 6s cubic-bezier(0.2, 0.65, 0.25, 1);
+  transition: opacity 1.1s ease;
 }
 
-.hero__media img.is-active {
+.hero__media picture.is-active {
   opacity: 1;
+}
+
+.hero__media img {
+  object-fit: cover;
+  object-position: var(--focus);
+  transform: scale(1.045);
+  transition: opacity 0.45s ease, filter 1s var(--ease), transform 6s cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+.hero__media .is-active img {
   transform: none;
+}
+
+@media (max-width: 860px) and (orientation: portrait) {
+  .hero__media picture::before {
+    background-image: var(--blur-tall);
+  }
 }
 
 .hero__switch {
@@ -343,6 +399,7 @@ figcaption {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero__media picture,
   .hero__media img,
   .hero__dot {
     transition: none;

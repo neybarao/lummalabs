@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { heroSlides } from "./content";
+import { heroBlur } from "./fotos-blur";
 
 const EVERY = 5200; // ms em cada foto
 
 function sources(file: string) {
   return {
-    wide: [1024, 1672].map((w) => `/fotos/${file}-${w}.webp ${w}w`).join(", "),
-    tall: [640, 1024].map((w) => `/fotos/${file}-v-${w}.webp ${w}w`).join(", "),
+    wide: [1024, 1366, 1672].map((w) => `/fotos/${file}-${w}.webp ${w}w`).join(", "),
+    tall: [480, 640, 828, 1024].map((w) => `/fotos/${file}-v-${w}.webp ${w}w`).join(", "),
   };
 }
 
@@ -107,10 +108,14 @@ export default function HeroSlides({ children }: { children: ReactNode }) {
           if (i > 0 && !ready) return null;
           const { wide, tall } = sources(s.file);
           return (
-            <picture key={s.file}>
+            <picture
+              key={s.file}
+              className={i === current ? "blur-up is-active" : "blur-up"}
+              style={{ "--blur": `url(${heroBlur[s.file]})`, "--blur-tall": `url(${heroBlur[`${s.file}-v`]})`, "--focus": s.focus } as CSSProperties}
+            >
               <source media="(max-width: 860px) and (orientation: portrait)" srcSet={tall} sizes="100vw" />
               <img
-                className={i === current ? "is-active" : undefined}
+                suppressHydrationWarning
                 src={`/fotos/${s.file}-1672.webp`}
                 srcSet={wide}
                 sizes="100vw"
@@ -120,7 +125,6 @@ export default function HeroSlides({ children }: { children: ReactNode }) {
                 aria-hidden={i !== current}
                 fetchPriority={i === 0 ? "high" : "low"}
                 decoding={i === 0 ? "sync" : "async"}
-                style={{ objectPosition: s.focus }}
               />
             </picture>
           );

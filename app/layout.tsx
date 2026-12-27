@@ -185,14 +185,19 @@ const jsonLd = {
   ],
 };
 
+// Marca cada foto quando ela termina de carregar, para o desfoque virar nitidez (ver .blur-up no CSS).
+// Roda antes de qualquer imagem. Sem JavaScript, nada fica escondido: a foto só aparece direto.
+const BLUR_UP = `(function(d){d.documentElement.setAttribute("data-js","");function f(e){var t=e.target;if(t&&t.tagName==="IMG")t.setAttribute("data-loaded","")}d.addEventListener("load",f,true);d.addEventListener("error",f,true)})(document)`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${inter.variable}`}>
+    <html lang="pt-BR" className={`${archivo.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: BLUR_UP }} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo da Lumma para agentes de IA" />
       </head>
       <body>

@@ -24,21 +24,25 @@ export const NAV = [
 ] as const;
 
 // ratio = largura / altura do arquivo original. widths = versões que existem em public/fotos.
+// As versões e as miniaturas desfocadas saem de scripts/fotos.py.
 export const photos = {
-  cozinha: { file: "chef-visto-de-cima", widths: [640, 1024], ratio: 2 / 3 },
-  clinica: { file: "fisioterapeuta-vista-da-maca", widths: [640, 1024], ratio: 2 / 3 },
-  arquiteta: { file: "arquiteta-pela-maquete", widths: [640, 1024, 1536], ratio: 3 / 2 },
-  vitrine: { file: "cliente-olhando-pela-vitrine", widths: [640, 1024, 1536], ratio: 3 / 2 },
-  provas: { file: "designer-entre-provas", widths: [640, 1024, 1536], ratio: 3 / 2 },
-  portao: { file: "barbeiro-abrindo-a-loja", widths: [640, 1024, 1536], ratio: 3 / 2 },
-  lampada: { file: "lojista-acendendo-a-lampada", widths: [640, 1024, 1913], ratio: 1913 / 822 },
-  espelho: { file: "conversa-no-espelho", widths: [640, 1024], ratio: 2 / 3 },
+  cozinha: { file: "chef-visto-de-cima", widths: [480, 640, 828, 1024], ratio: 2 / 3 },
+  clinica: { file: "fisioterapeuta-vista-da-maca", widths: [480, 640, 828, 1024], ratio: 2 / 3 },
+  arquiteta: { file: "arquiteta-pela-maquete", widths: [480, 640, 828, 1024, 1280, 1536], ratio: 3 / 2 },
+  vitrine: { file: "cliente-olhando-pela-vitrine", widths: [480, 640, 828, 1024, 1280, 1536], ratio: 3 / 2 },
+  provas: { file: "designer-entre-provas", widths: [480, 640, 828, 1024, 1280, 1536], ratio: 3 / 2 },
+  portao: { file: "barbeiro-abrindo-a-loja", widths: [480, 640, 828, 1024, 1280, 1536], ratio: 3 / 2 },
+  lampada: { file: "lojista-acendendo-a-lampada", widths: [480, 640, 828, 1024, 1280, 1536, 1913], ratio: 1913 / 822 },
+  espelho: { file: "conversa-no-espelho", widths: [480, 640, 828, 1024], ratio: 2 / 3 },
+  interface: { file: "trabalho-interface", widths: [480, 720, 1000], ratio: 1000 / 1129 },
+  identidade: { file: "trabalho-identidade", widths: [480, 720, 922], ratio: 922 / 1152 },
+  produto: { file: "trabalho-produto", widths: [480, 720, 922], ratio: 922 / 1152 },
 } as const;
 
 export type PhotoKey = keyof typeof photos;
 
 // Carrossel do hero: donos de negócio cuidando do que é seu pelo celular ou pelo computador.
-// Cada cena tem uma versão deitada (1024, 1672) e uma em pé para o celular (640, 1024).
+// Cada cena tem uma versão deitada (1024, 1366, 1672) e uma em pé para o celular (480, 640, 828, 1024).
 export const heroSlides: { file: string; label: string; alt: string; focus: string }[] = [
   { file: "padaria-no-computador", label: "Padaria", focus: "72% 40%", alt: "Padeira de avental enfarinhado conferindo o site da padaria em um notebook sobre o balcão" },
   { file: "barbearia-no-celular", label: "Barbearia", focus: "72% 35%", alt: "Barbeiro sentado na própria cadeira, sorrindo enquanto responde uma mensagem no celular" },
@@ -172,25 +176,19 @@ export const stages: {
 
 export const works = [
   {
-    src: "/fotos/trabalho-interface.webp",
-    width: 1000,
-    height: 1129,
+    photo: "interface",
     label: "Site institucional",
     detail: "Engenharia elétrica",
     alt: "Site institucional criado para uma empresa de engenharia elétrica, exibido em um notebook",
   },
   {
-    src: "/fotos/trabalho-identidade.webp",
-    width: 922,
-    height: 1152,
+    photo: "identidade",
     label: "Identidade visual",
     detail: "Aplicação em frota",
     alt: "Identidade visual de uma empresa de engenharia aplicada na traseira de uma caminhonete",
   },
   {
-    src: "/fotos/trabalho-produto.webp",
-    width: 922,
-    height: 1152,
+    photo: "produto",
     label: "Produto digital",
     detail: "Aplicativo de banco",
     alt: "Tela de abertura de um aplicativo de banco digital, exibida em um celular",
